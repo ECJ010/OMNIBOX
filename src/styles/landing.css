@@ -1,0 +1,289 @@
+/* ==========================================================================
+   LANDING PAGE STYLES (DYNAMIC ANIMATED MATRIX SERVER VAULT BACKGROUND & ULTRA SMOOTH MOTION)
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
+
+/* Custom Sleek Emerald Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020904;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 197, 94, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 222, 128, 0.9);
+}
+
+.landing-page {
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #020904;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Interactive Cursor Glow Follower */
+.cursor-glow-follower {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.12) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: transform 0.08s ease-out, opacity 0.3s ease;
+  will-change: transform;
+}
+
+/* Layer 1: Dynamic Animated Background Image Pan & Parallax */
+.animated-bg-layer {
+  position: fixed;
+  top: -2%;
+  left: -2%;
+  width: 104%;
+  height: 104%;
+  background-image: url('/hsj.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  animation: bgVaultPanZoom 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes bgVaultPanZoom {
+  0% {
+    transform: scale(1) translateY(0px);
+  }
+  100% {
+    transform: scale(1.025) translateY(-8px);
+  }
+}
+
+/* Layer 2: Pulsing Ambient Spotlight Overlays */
+.spotlight-pulse-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(34, 197, 94, 0.3) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 65% at 50% 50%, rgba(16, 185, 129, 0.18) 0%, transparent 65%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Layer 3: Rising Cyber Data Beams */
+.matrix-laser-beam {
+  position: fixed;
+  width: 2px;
+  height: 200px;
+  background: linear-gradient(180deg, transparent 0%, rgba(74, 222, 128, 0.7) 50%, transparent 100%);
+  border-radius: 9999px;
+  z-index: 1;
+  pointer-events: none;
+  animation: laserBeamRise 5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes laserBeamRise {
+  0% { transform: translateY(100vh); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.75; }
+  100% { transform: translateY(-250px); opacity: 0; }
+}
+
+/* Drifting Matrix Particles */
+.matrix-particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background-color: #4ade80;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: 0 0 6px #22c55e;
+  animation: particleDrift 8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes particleDrift {
+  0% { transform: translateY(100vh); opacity: 0; }
+  30% { opacity: 0.8; }
+  70% { opacity: 0.8; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+
+/* Glassmorphic Navbar Capsule */
+.landing-navbar {
+  width: 92%;
+  max-width: 960px;
+  background: rgba(10, 30, 18, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(74, 222, 128, 0.38);
+  border-radius: 9999px;
+  padding: 0.5rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  margin-bottom: 1.5rem;
+  z-index: 50;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Metallic Emerald Pill Button with Magnetic Hover & Sheen */
+.landing-pill-btn {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 60%, #14532d 100%);
+  border: 1.5px solid rgba(74, 222, 128, 0.85);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 9999px;
+  padding: 0.65rem 2.2rem;
+  font-size: 1.02rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-pill-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-25deg);
+  animation: btnSheen 3.5s infinite;
+}
+
+@keyframes btnSheen {
+  0%, 70% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.landing-pill-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 35px rgba(74, 222, 128, 0.85), inset 0 1px 5px rgba(255, 255, 255, 0.8);
+}
+
+.landing-pill-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Floating Glass Cards with 3D Tilt Hover */
+.landing-glass-card {
+  background: rgba(8, 26, 15, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  border-radius: 16px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+  cursor: default;
+}
+
+.landing-glass-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(74, 222, 128, 0.75);
+  box-shadow: 0 18px 45px rgba(34, 197, 94, 0.35);
+}
+
+/* Floating Animation */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #86efac 0%, #4ade80 35%, #22c55e 70%, #16a34a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(34, 197, 94, 0.5));
+}
+
+.font-press-start {
+  font-family: 'Press Start 2P', monospace, cursive;
+  line-height: 1.5;
+  text-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+/* Scroll Indicator Button */
+.scroll-indicator-pill {
+  background: rgba(10, 30, 18, 0.7);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  backdrop-filter: blur(10px);
+  color: #4ade80;
+  border-radius: 9999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scroll-indicator-pill:hover {
+  background: rgba(34, 197, 94, 0.25);
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+  transform: translateY(2px);
+}
+
+/* Fixed Floating Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(8, 26, 15, 0.92);
+  border: 1.5px solid rgba(74, 222, 128, 0.5);
+  color: #4ade80;
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 90;
+}
+
+.back-to-top-btn:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.6);
+}
